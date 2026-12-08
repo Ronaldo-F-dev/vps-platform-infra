@@ -1,0 +1,30 @@
+# Audit de l'infrastructure as code (Ansible, cloud-init). Mode AUDIT : rapporte sans bloquer.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Checkov on the Ansible roles and playbooks
+        uses: bridgecrewio/checkov-action@v12.1347.0
+        with:
+          directory: ansible
+          framework: ansible
+          soft_fail: true
+      - name: Syntax check of the playbooks
+        run: |
+          pip install ansible-core
+          ansible-galaxy collection install -r ansible/requirements.yml
+          cd ansible
+          for p in site.yml platform.yml playbooks/verify.yml playbooks/backup-config.yml playbooks/k3s-verify.yml playbooks/k3s-backup.yml; do
+            ansible-playbook --syntax-check "$p"
+          done
