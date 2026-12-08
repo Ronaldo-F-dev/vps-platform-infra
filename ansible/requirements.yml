@@ -1,0 +1,7 @@
+# Collections Ansible requises par les rôles et playbooks.
+# Installation : ansible-galaxy collection install -r ansible/requirements.yml
+collections:
+  - name: ansible.posix
+    version: ">=2.0.0"
+  - name: community.general
+    version: ">=10.0.0"
