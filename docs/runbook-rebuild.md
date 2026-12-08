@@ -5,7 +5,8 @@
 2. Définir le mot de passe sudo de `ronaldo` (`sudo passwd ronaldo` depuis un accès initial). Jamais dans Git.
 3. Mettre à jour `ansible_host` dans `ansible/inventory/hosts.yml`. Accepter la nouvelle clé d'hôte
    (`ssh-keygen -R <ip>` puis première connexion).
-4. `cd ansible && ansible-playbook playbooks/ping.yml` : l'accès fonctionne.
+4. `cd ansible && ansible-galaxy collection install -r requirements.yml`, puis
+   `ansible-playbook playbooks/ping.yml` : l'accès fonctionne.
 5. Garder UNE SECONDE SESSION SSH OUVERTE, puis `ansible-playbook site.yml -K`.
 6. Relancer : le résultat doit être `changed=0` (idempotence).
 7. `ansible-playbook playbooks/verify.yml -K` et consigner le résultat dans `docs/test-log.md`.
