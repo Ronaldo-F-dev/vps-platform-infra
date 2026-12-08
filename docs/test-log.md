@@ -24,6 +24,7 @@ Règle : on ne coche que ce qui a été exécuté. Les lignes « À exécuter »
 | Test | Résultat attendu | Statut | Date / preuve |
 |---|---|---|---|
 | Syntaxe de `platform.yml`, `k3s-verify.yml`, `k3s-backup.yml` | `--syntax-check` OK | OK | 2026-12-08 |
+| Manifests du dépôt GitOps construits hors cluster (`scripts/validate.sh`) | 7 kustomizations `OK` | OK | 2026-12-08 |
 | Installation K3s + 2e passage | 1er : changes ; 2e : `changed=0` | Écrit, **pas appliqué** | À exécuter |
 | Santé du cluster | `k3s-verify.yml` sans assertion en échec | À exécuter | |
 | Aucun port inattendu depuis Internet | scan externe : 22, 80, 443 seulement | À exécuter | |
