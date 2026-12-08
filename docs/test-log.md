@@ -51,3 +51,22 @@ Règle : on ne coche que ce qui a été exécuté. Les lignes « À exécuter »
 | Rollback de prod par `git revert` | version précédente, aucun `kubectl edit` | À exécuter | |
 | Aucun secret ni image non traçable dans les manifests prod | contrôle de l'overlay prod | À exécuter | |
 | CI : tests, build, publication GHCR, échec clair si tests KO | traces GitHub Actions | À exécuter | |
+
+# Journal des tests du Projet 4
+
+Les contrôles CI ont tourné en réel sur GitHub (2026-12-08). Les politiques Kyverno n'ont pas été appliquées (VPS éteint).
+
+| Test | Résultat attendu | Statut | Date / preuve |
+|---|---|---|---|
+| `pip-audit` sur les dépendances | aucune CVE connue | OK après montée de Flask 3.1.0 -> 3.1.3 (2 CVE corrigées) | 2026-12-08 |
+| `bandit` sur le code applicatif | aucun défaut medium+ | OK | 2026-12-08 |
+| Trivy sur les images (CRITICAL corrigeables) | pas de CVE bloquante | OK, rapports en artefact | 2026-12-08, run CI `sha-0073167` |
+| SBOM SPDX par image | artefact + attestation | OK (artefacts `sbom-*`) | 2026-12-08 |
+| Signature Cosign keyless par digest | entrée Rekor créée | OK dans les logs du run ; vérification externe `cosign verify` non faite | 2026-12-08 |
+| Checkov (Dockerfiles, manifestes, secrets, workflows) | rapport en audit | OK : 51 échecs triés sur les manifestes (voir `checkov-triage.md`), 0 sur infra | 2026-12-08 |
+| Politiques Kyverno validées contre le schéma des CRD du chart | structure valide | OK (5 politiques) ; expressions CEL non évaluées | 2026-12-08 |
+| Image non signée ou registre non autorisé signalé en audit | rapport Kyverno | À exécuter | |
+| Même cas bloqué en prod avec `Deny` | admission refusée | À exécuter | |
+| Manifeste sans limites refusé | admission refusée | À exécuter | |
+| SBOM : retrouver un composant dans une image donnée | `jq` retrouve flask 3.1.3 | À exécuter | |
+| Rotation de `CONFIG_REPO_TOKEN` sans modifier le dépôt | nouvelle PR après rotation | À exécuter | |
