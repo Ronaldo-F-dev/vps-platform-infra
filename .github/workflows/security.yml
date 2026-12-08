@@ -1,4 +1,4 @@
-# Audit de l'infrastructure as code (Ansible, cloud-init). Mode AUDIT : rapporte sans bloquer.
+# Audit du dépôt d'infrastructure : secrets en clair, workflows, syntaxe des playbooks.
 name: security
 
 on:
@@ -14,12 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Checkov on the Ansible roles and playbooks
-        uses: bridgecrewio/checkov-action@v12.1347.0
+      # Checkov n'a pas de cadre Ansible : on audite ce qu'il sait lire ici, les secrets en clair et les workflows.
+      # Mode AUDIT : rapporte sans bloquer (docs/security-controls.md dans vps-platform-gitops).
+      - uses: actions/setup-python@v7
         with:
-          directory: ansible
-          framework: ansible
-          soft_fail: true
+          python-version: "3.13"
+      - name: Checkov on secrets and workflows
+        run: |
+          pip install checkov==3.4.14
+          checkov -d . --framework secrets github_actions --soft-fail --compact --quiet
       - name: Syntax check of the playbooks
         run: |
           pip install ansible-core
