@@ -33,3 +33,18 @@ Règle : on ne coche que ce qui a été exécuté. Les lignes « À exécuter »
 | Compte de service sans accès inter-namespace | `scripts/verify-rbac.sh` sans échec | À exécuter | |
 | NetworkPolicy effective (ADR-003) | `scripts/test-networkpolicy.sh` : dev -> prod bloqué | À exécuter | |
 | Sauvegarde à froid du datastore | archive récupérée dans `backups/` | À exécuter | |
+
+# Journal des tests du Projet 3
+
+Écrit sans accès au VPS (éteint). Aucune ligne n'est cochée sauf la validation hors cluster.
+
+| Test | Résultat attendu | Statut | Date / preuve |
+|---|---|---|---|
+| Applications Argo CD construites hors cluster (`scripts/validate.sh`) | 7 Applications, kustomize `OK` | OK | 2026-12-08 |
+| Installation d'Argo CD et application racine | 7 Applications `Synced` / `Healthy` | À exécuter | |
+| Dérive volontaire sur dev corrigée par Argo CD (`selfHeal`) | ressource restaurée sans action manuelle | À exécuter | |
+| Promotion dev -> staging par pull request | staging `Synced` après merge | À exécuter | |
+| Prod synchronisée seulement après validation explicite | prod `OutOfSync` jusqu'au clic | À exécuter | |
+| Rollback de prod par `git revert` | version précédente, aucun `kubectl edit` | À exécuter | |
+| Aucun secret ni image non traçable dans les manifests prod | contrôle de l'overlay prod | À exécuter | |
+| CI : tests, build, publication GHCR, échec clair si tests KO | traces GitHub Actions | À exécuter | |
