@@ -11,7 +11,7 @@ ne prouve pas la sécurité : les contrôles réduisent le risque et laissent un
 **Contrôles CI (demo-service-platform)**
 - `bandit` (code) et `pip-audit` (dépendances) : bloquants. `pip-audit` a déjà trouvé deux CVE dans Flask 3.1.0,
   corrigées par la montée en 3.1.3.
-- Checkov sur les Dockerfiles, les manifestes et l'Ansible : **audit**, sans blocage.
+- Checkov : **audit**, sans blocage. Dockerfiles et manifestes Kubernetes ; sur le dépôt infra, secrets en clair et workflows (Checkov n'a pas de cadre Ansible).
 - Trivy sur chaque image publiée, par digest : bloquant sur CRITICAL corrigeable (`ignore-unfixed`), exceptions
   uniquement dans `.trivyignore` avec motif, propriétaire et expiration.
 - Syft : SBOM au format SPDX JSON pour chaque image, conservé comme artefact du run et attaché à l'image
