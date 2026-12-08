@@ -11,3 +11,6 @@ backups/
 # Identifiants d'administration du cluster : jamais dans Git
 kubeconfig*
 k3s.yaml
+
+# Bruit macOS
+.DS_Store
