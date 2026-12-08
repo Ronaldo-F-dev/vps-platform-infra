@@ -41,6 +41,9 @@ Règle : on ne coche que ce qui a été exécuté. Les lignes « À exécuter »
 | Test | Résultat attendu | Statut | Date / preuve |
 |---|---|---|---|
 | Applications Argo CD construites hors cluster (`scripts/validate.sh`) | 7 Applications, kustomize `OK` | OK | 2026-12-08 |
+| Tests unitaires de l'application (`pytest api worker`) | 13 + 4 tests verts | OK (Python 3.15, fakeredis) | 2026-12-08 |
+| Overlays demo construits hors cluster (`scripts/validate.sh`) | 3 overlays `OK`, 10 Applications | OK | 2026-12-08 |
+| Images Docker construites (`docker compose build`) | 2 images non-root | À exécuter (Docker arrêté) | |
 | Installation d'Argo CD et application racine | 7 Applications `Synced` / `Healthy` | À exécuter | |
 | Dérive volontaire sur dev corrigée par Argo CD (`selfHeal`) | ressource restaurée sans action manuelle | À exécuter | |
 | Promotion dev -> staging par pull request | staging `Synced` après merge | À exécuter | |
